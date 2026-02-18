@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Country and Capital</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        select {
+            padding: 8px 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        #capital {
+            color: #e63946;
+            font-weight: bold;
+            font-size: 28px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Select a Country</h2>
+
+    <select id="country" onchange="showCapital()">
+        <option value="">--Select--</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="South Korea">South Korea</option>
+        <option value="Japan">Japan</option>
+        <option value="Australia">Australia</option>
+    </select>
+
+    <p>Capital: <span id="capital"></span></p>
+</div>
+
+<script>
+function showCapital() {
+    var country = document.getElementById("country").value;
+    var capital = "";
+
+    if(country == "India") capital = "New Delhi";
+    else if(country == "USA") capital = "Washington, D.C.";
+    else if(country == "South Korea") capital = "Seoul";
+    else if(country == "Japan") capital = "Tokyo";
+    else if(country == "Australia") capital = "Canberra";
+
+    document.getElementById("capital").innerHTML = capital;
+}
+</script>
+
+</body>
+</html>
+
+
